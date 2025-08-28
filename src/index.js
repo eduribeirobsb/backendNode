@@ -10,7 +10,10 @@ const projects = [];
 
 app.get('/projects', (req, res) => {
     const {title, owner} = req.query;
-    return res.json(projects);
+    const results = title
+        ? projects.filter(project => project.title.includes(title))
+        : projects;
+    return res.json(results);
 });
 
 app.post('/projects', (req, res) => {
@@ -40,6 +43,23 @@ app.put('/projects/:id', (req, res) => {
 
     return res.json(project);
 });
+
+
+app.delete('/projects/:id', (req, res) => {
+    const {id} = req.params;  
+
+    const projectIndex = projects.findIndex( projeto => projeto.id === id );
+
+    if(projectIndex < 0){
+        return res.status(400).json({error: 'Project not found'});
+    } 
+
+    projects.splice(projectIndex, 1);
+
+    return res.status(204);
+});
+
+
 
 
 app.listen(5000, () => {
