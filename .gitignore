@@ -1,0 +1,13 @@
+# Dependências
+/node_modules
+
+# Logs
+npm-debug.log
+yarn-error.log
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
+
+# Ambiente
+.env
