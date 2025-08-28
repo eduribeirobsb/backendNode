@@ -8,6 +8,17 @@ app.use(express.json());
 
 const projects = [];
 
+// MIddleware - poderá ser usado para registro
+function logRequests(req, res, next){
+    const {method, url} = req;  
+    const logLabel = `[${method.toUpperCase()}] ${url}`;
+    console.log(logLabel);  
+    return next();
+}
+
+app.use(logRequests);
+
+
 app.get('/projects', (req, res) => {
     const {title, owner} = req.query;
     const results = title
@@ -58,7 +69,6 @@ app.delete('/projects/:id', (req, res) => {
 
     return res.status(204);
 });
-
 
 
 
